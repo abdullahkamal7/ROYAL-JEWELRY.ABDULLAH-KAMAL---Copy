@@ -1,0 +1,982 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+body{
+
+    display: flex;
+    height: 100vh;
+    flex-direction: column;
+
+}
+/* header & navbar*/
+header{
+    display: flex;
+    top: 0;
+    justify-content: space-between;
+    background-color: bisque;
+    box-shadow: #a59696 2px 2px 4px ;
+
+}
+.logo{
+    display: flex;
+}
+.logo1{
+    padding: 10px;
+    font-size: 30px;
+    color: #a59696;
+    font-weight: bold;
+    text-shadow: 2px 2px 6px rgba(255, 5, 5, 0.35);
+}
+.logo2{
+    margin-top: 40px;
+    margin-left: -55px;
+    color: #300808;
+    text-shadow: 2px 2px 6px rgba(255, 5, 5, 0.35);
+}
+ul{
+  list-style: none;
+}
+ul li{
+  display: inline-block;
+  position: relative;
+}
+ul li a{
+  display: block;
+  border-radius: 8px;
+  padding: 20px 25px;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 20px;
+}
+ul li ul.dropdown li{
+  display: block;
+}
+ul li ul.dropdown{
+  width: 125%;
+  border-bottom: #333 solid 2px;
+  text-align: center;
+  background-color: bisque;
+  position: absolute;
+  z-index: 999;
+  display: none;
+
+}
+ul li a:hover{
+  color: #000;
+  opacity: 0.4;
+}
+ul li:hover ul.dropdown{
+  display: block;
+  
+}
+/*main style*/
+ .banner-img {
+  width: 98%;
+  height: 600px;
+  margin-top: 15px;
+  margin-left: 15px;
+  background-size: 100% 100%;
+  border-radius: 0px;
+  box-shadow: #ccc 3px 6px 6px 4px;
+  animation: banner1 20s linear infinite;
+}
+@keyframes banner1{
+  0%{
+    background-image: url(./images/main-banner2.png);
+  }
+  25%{
+    background-image:url(./images/main-banner1.png) ;
+  }
+  50%{
+    background-image:url(./images/main-banner3.png) ;
+  }
+  75%{
+    background-image: url(./images/main-banner4.png);
+  }
+  100%{
+    background-image:url(./images/main-banner5.png) ;
+  }
+}
+
+
+
+
+.heading1 hr{
+  
+ border: 0.5px solid #000;
+  margin: 40px auto 20px;
+  width: 100%;
+
+}
+.main-img{
+  padding: 15px;
+}
+.main1 img{
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: #ccc 4px 6px 8px 4px;
+  
+}
+.main1 img:hover{
+  filter: blur(1px);
+}
+/* HOME PAGE SECTION CARDS*/
+section{
+  display: flex;
+  flex: 1;
+  position: relative;
+  
+  gap: 5rem;
+  padding: 20px ;
+}
+
+.img-container{
+  position: relative;
+  width: 400px;
+  height: 350px;
+  overflow: hidden;
+  border-radius: 50%;
+  
+  box-shadow: 10px 10px 20px rgba(0,0,0,0.6);
+  
+}
+.img-container img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+ 
+.img-overlay{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  opacity: 0;
+  transition: all 0.5s ease;
+  transform: translateY(20px);
+}
+
+.img-overlay h2{
+font-size: 24px;
+margin-bottom: 10px;
+color: white;
+transform: translateY(-20px);
+transition: all 0.5s ease;
+}
+.img-overlay p{
+  font-size: 16px;
+  transform: translateY(18px);
+  transition: all 0.3s ease;
+  text-align: center;
+  padding: 0 20px;
+}
+.img-overlay  a{
+  border-radius: 4px;
+  color: white;
+  transform: translateY(2px);
+  transition: all 0.3s ease;
+  text-align: center;
+  padding: 0 20px;
+
+
+}
+
+/* HOVER EFFECTS CARDS*/
+.img-container:hover img{
+  transform: scale(1.1);
+  filter: brightness(0.7);
+}
+.img-container:hover .img-overlay{
+  opacity: 1;
+  transform: translateY(0);
+}
+.img-container::after{
+  content: " " ;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255,255,255,0)0%,
+    rgba(255,255,255,0.3)100%
+  );
+  transform: skewX(-25deg);
+  transition: all 0.6s ease;
+}
+.img-container:hover::after{
+  left: 150%;
+
+}
+
+/* footer styles*/
+footer{
+    background-color: bisque;
+    text-align: center;
+    padding: 1rem 0;
+    position:relative;
+    bottom: 0;
+    width: 100%;
+    box-shadow: #000 0px -4px 6px -1px, #000 0px -2px 4px -1px;
+}
+.footer {
+  background-color: bisque;
+  color: #fff;
+  padding: 60px 20px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.footer h2 {
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: #000;
+  margin-bottom: 15px;
+}
+
+.footer h3 {
+  font-size: 18px;
+  color: #000;
+  margin-bottom: 15px;
+}
+
+.footer p {
+  color: #000;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+
+.footer-link .ol-footer .li-footer a{
+  display: flex;
+  flex-direction: column;
+  color: #000;
+  font-size: 15px;
+  text-decoration: none;
+}
+.footer-link .ol-footer li a:hover{
+  color: #000;
+  opacity: 0.5;
+}
+
+
+
+
+
+.social-icons a {
+  display: flex;
+  flex-direction: column;
+  color: #000;
+  font-size: 18px;
+  margin-right: 12px;
+  display: inline-flex;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.social-icons a:hover {
+  color: white;
+  transform: scale(1.2);
+}
+
+hr {
+  border: 0.5px solid #000;
+  margin: 40px auto 20px;
+  width: 100%;
+}
+
+.footer-bottom {
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}
+
+
+/* SHOP MENU STYLE NO BANGLES*/
+
+.main-bangles img{
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: #ccc 4px 6px 8px 4px;
+  
+}
+.main-bangles .main-img{
+  padding: 5px;
+}
+.main-container img:hover{
+  filter: blur(1px);
+  
+}
+
+/*BANGLES MAIN BANNER */
+.bangle-img {
+  width: 98%;
+  height: 400px;
+  margin-top: 15PX;
+  margin-left: 15px;
+  background-size: 100% 100%;
+  border-radius: 0px;
+  box-shadow: #ccc 3px 6px 6px 4px;
+  animation: bangles-banner 15s linear infinite;
+}
+@keyframes bangles-banner{
+  0%{
+    background-image: url(./images/bangles-Banner4.png);
+  }
+  25%{
+    background-image:url(./images/bangles-Banner3.png) ;
+  }
+  50%{
+    background-image:url(./images/bangles-Banner2.png) ;
+  }
+  75%{
+    background-image: url(./images/bangles-Banner1.png);
+  }
+  100%{
+    background-image:url(./images/bangles-Banner5.png) ;
+  }
+}
+
+
+/* BANGLES/EARRINGS/RINGS/NECKLACE/SECTION CARDS*/
+
+.section-container section{
+  display: flex;
+  gap: 1rem;
+  
+}
+
+.img-container1{
+  position: relative;
+  width: 300px;
+  height: 350px;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 10px 10px 20px rgba(0,0,0,0.6);
+  
+}
+.img-container1 img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+ 
+.img-overlay{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  opacity: 0;
+  transition: all 0.5s ease;
+  transform: translateY(20px);
+}
+
+.img-overlay h2{
+font-size: 24px;
+margin-bottom: 10px;
+color: white;
+transform: translateY(-20px);
+transition: all 0.5s ease;
+}
+.img-overlay p{
+  font-size: 16px;
+  transform: translateY(18px);
+  transition: all 0.3s ease;
+  text-align: center;
+  padding: 0 20px;
+}
+.img-overlay .btn-grad  a{
+  border-radius: 4px;
+  color: white;
+  transform: translateY(2px);
+  transition: all 0.3s ease;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.img-overlay a{
+  text-decoration: none;
+}
+
+/* HOVER EFFECTS CARDS*/
+.img-container1:hover img{
+  transform: scale(1.1);
+  filter: brightness(0.4);
+}
+.img-container1:hover .img-overlay{
+  opacity: 1.5;
+  transform: translateY(0);
+}
+.img-containe1r::after{
+  content: " " ;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255,255,255,0)0%,
+    rgba(255,255,255,0.3)100%
+  );
+  transform: skewX(-25deg);
+  transition: all 0.6s ease;
+}
+.img-container1:hover::after{
+  left: 150%;
+
+}
+
+.btn-grad {background-image: linear-gradient(to right, #8e9eab 0%, #eef2f3  51%, #8e9eab  100%)}
+.btn-grad {
+          
+  padding: 15px 25px;
+  width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.5s;
+  background-size: 200% auto;
+  color: white;            
+  box-shadow: 0 0 20px #eee;
+  border-radius: 10px;
+  display: block;
+  }
+
+.btn-grad:hover {
+ background-position: right center; /* change the direction of the change here */
+ color: #fff;
+ text-decoration: none;
+ }
+
+ /* SHOP EARRINGS PAGE STYLE*/
+
+ /* EARRINGS MAIN BANNERS*/
+ 
+.earring-img {
+  width: 98%;
+  height: 400px;
+  margin-top: 15PX;
+  margin-left: 15px;
+  background-size: 100% 100%;
+  border-radius: 0px;
+  box-shadow: #ccc 3px 6px 6px 4px;
+  animation: animate 15s linear infinite;
+}
+@keyframes animate{
+  0%{
+    background-image: url(./images/Zee.sy_Earring_Banner.webp);
+  }
+  25%{
+    background-image:url(./images/earring-banner-1.png) ;
+  }
+  50%{
+    background-image:url(./images/earring-banner-2.png) ;
+  }
+  75%{
+    background-image: url(./images/earring-banner-3.png);
+  }
+  100%{
+    background-image:url(./images/earring-banner-4.png) ;
+  }
+}
+
+
+
+ /* SHOP RINGS PAGE STYLE*/
+
+ /* RINGS MAIN BANNERS*/
+ 
+.ring-img {
+  width: 98%;
+  height: 400px;
+  margin-top: 15PX;
+  margin-left: 15px;
+  background-size: 100% 100%;
+  border-radius: 0px;
+  box-shadow: #ccc 3px 6px 6px 4px;
+  animation: ring-banner 15s linear infinite;
+}
+@keyframes ring-banner{
+  0%{
+    background-image: url(./images/Zee.sy_Finger_Ring_Banner_.png);
+  }
+  25%{
+    background-image:url(./images/ringbanner.png) ;
+  }
+  50%{
+    background-image:url(./images/ringbanner2.png) ;
+  }
+  75%{
+    background-image: url(./images/ringbanner3.png);
+  }
+  100%{
+    background-image:url(./images/ringbanner5.png) ;
+  }
+}
+
+/* NECKLACE MAIN BANNER*/
+
+.necklace-img {
+  width: 98%;
+  height: 400px;
+  margin-top: 15PX;
+  margin-left: 15px;
+  background-size: 100% 100%;
+  border-radius: 0px;
+  box-shadow: #ccc 3px 6px 6px 4px;
+  animation: necklace-banner 15s linear infinite;
+}
+@keyframes necklace-banner{
+  0%{
+    background-image: url(./images/Zee.sy_Necklace_Banner.png);
+  }
+  25%{
+    background-image:url(./images/necklace-banner1.png) ;
+  }
+  50%{
+    background-image:url(./images/Zee.sy_Chain_Banner.png) ;
+  }
+  75%{
+    background-image: url(./images/necklace-banner3.png);
+  }
+  100%{
+    background-image:url(./images/necklace-banner4.png) ;
+  }
+}
+
+
+/*ABOUT PAGE STYLE*/
+
+
+.about {
+  display: flex;
+  justify-content: center;
+  gap: 7rem;
+
+}
+.div1{
+  
+  width: 700px;
+  height: 500px;
+  margin-top: 60px;
+}
+
+.div2 img{
+  box-shadow:  #ccc 3px 6px 6px 4px;
+  width: 600px;
+  height: 600px;
+  border-radius: 70% 30% 30% 70% / 60% 40% 60% 50%;
+}
+
+.div4{
+
+  width: 700px;
+  height: 500px;
+  margin-top: 50px;
+}
+.div3 img{
+  box-shadow:  #ccc 3px 6px 6px 4px;
+  width: 600px;
+  height: 600px;
+  border-radius: 70% 30% 30% 70% / 60% 40% 60% 50%;
+}
+
+.div5{
+  
+  width: 700px;
+  height: 500px;
+  margin-top: 50px;
+}
+.div6 img{
+  box-shadow:  #ccc 3px 6px 6px 4px;
+  width: 600px;
+  height: 600px;
+  border-radius: 70% 30% 30% 70% / 60% 40% 60% 50%;
+}
+.div7{
+  
+  width: 700px;
+  height: 500px;
+  margin-top: 50px;
+}
+.div8 img{
+  box-shadow:  #ccc 3px 6px 6px 4px;
+  width: 600px;
+  height: 600px;
+  border-radius: 70% 30% 30% 70% / 60% 40% 60% 50%;
+}
+
+/*shop card style*/
+
+.shopcard-section{
+  padding-left: 20%;
+  padding-top: 15px;
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: row;
+  
+
+}
+.text h1{
+  font-size: 50px;
+  padding: 95px;
+  padding-left: 0%;
+  margin-left: 0%;
+  text-shadow: 2px 2px 6px rgba(255, 5, 5, 0.35)
+}
+.shop-card{
+  width: 450px;
+  height: 250px;
+  perspective: 1000px;
+  margin-top: 0%;
+  margin-bottom: 50px;
+  
+}
+
+.card-inner {
+  width: 450px;
+  height: 280px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.999s;
+}
+
+.shop-card:hover .card-inner{
+  transform: rotateY(180deg);
+}
+
+
+.card-fornt  {
+  background: url(./images/shop-card.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: absolute;
+  width: 450px;
+  height: 280px;
+  border-radius: 10px;
+  backface-visibility: hidden;
+   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.card-back {
+  background-image: url(./images/shop-card1.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: absolute;
+  width: 450px;
+  height: 280px;
+  border-radius: 10px;
+  backface-visibility: hidden;
+   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card-fornt{
+  transform: rotateY(0deg);
+}
+
+.card-back{
+  transform: rotateY(180deg);
+}
+
+        
+
+
+
+        
+/* REGISTER PAGE CSS */
+.register{
+  color: #888;
+  text-align: center;
+  margin-top: 30PX;
+  font-size:6rem;
+  font-weight:800;
+  letter-spacing:0.5rem;
+  text-shadow: 2px 2px 6px rgba(255, 5, 5, 0.35);
+}
+
+
+.register-section{
+  margin-top: 100px;
+  margin-bottom: 300px;
+  padding-left: 200px;
+  display: flex;
+  gap: 5rem;
+  margin-left: 50px;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.register-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.register-box h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+   text-shadow: 2px 2px 6px rgba(255, 5, 5, 0.35);
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.input-group i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ccc;
+  font-size: 16px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #d16ba5;
+  outline: none;
+  box-shadow: 0 0 5px rgba(209, 107, 165, 0.3);
+}
+
+ .btn-1 {background-image: linear-gradient(to right, #ff6e7f 0%, #a9bdc7  51%, #ff6e7f  100%);}
+         .btn-1{
+            width: 100%;
+            padding: 15px 45px;
+            text-align: center;
+            text-transform: uppercase;
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: white;            
+            box-shadow: 0 0 20px #eee;
+            border-radius: 10px;
+            display: block;
+          }
+
+          .btn-1:hover {
+            background-position: right center; 
+            color: #fff;
+            text-decoration: none;
+          }
+         
+.btn-1 i {
+  margin-right: 8px;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #d16ba5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+
+
+.register-box1 iframe {
+  background: white;
+  width: 600px;
+  height: 425px;
+  padding: 0px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  
+}
+
+/* LOGIN PAGE CSS*/
+.login-container {
+  background: white;
+  margin-left: 40%;
+  padding: 40px 35px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.login-container h2 {
+  letter-spacing: 5px;
+  text-shadow: 2px 2px 6px rgba(255, 5, 5, 0.35);
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.input-box {
+  position: relative;
+  margin: 15px 0;
+}
+
+.input-box i {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #666;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+
+.or {
+  margin: 20px 0;
+  color: #888;
+  font-weight: bold;
+}
+
+.social-login button {
+  width: 100%;
+  margin: 7px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: white;
+}
+
+.google {
+  background: linear-gradient(45deg, #f9f8f7, #9b8b92, #5f5863);
+   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+}
+
+.google:hover {
+   opacity: 0.7;
+   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.insta {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.insta:hover {
+  opacity: 0.8;
+   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.facebook {
+  background: #1877f2;
+   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.facebook:hover {
+  background: #0d5ec1;
+   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.signup-link {
+  margin-top: 15px;
+  color: #555;
+}
+
+.signup-link a {
+  color: #4c6ef5;
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+/*thank you page style*/
+ 
+.thank-you1{
+  padding: 50px;
+}
+
+.thank-you-container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px 60px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      
+    }
+
+    .thank-you-container h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .thank-you-container p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .thank-you-container a {
+      text-decoration: none;
+      background-color: white;
+      color: #5d26c1;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s;
+      margin-left: 45%;
+    }
+
+    .thank-you-container a:hover {
+      background-color: #5d26c1;
+      color: white;
+      box-shadow: 0 0 15px white;
+    }
+
+   
